@@ -1,0 +1,12 @@
+{
+  "properties": [
+    { "name": "app.frontend-url", "type": "java.lang.String", "description": "Base URL of the frontend application." },
+    { "name": "app.cors.allowed-origins", "type": "java.lang.String", "description": "Comma-separated list of allowed CORS origins." },
+    { "name": "app.token-encryptor-password", "type": "java.lang.String", "description": "Password used to encrypt stored GitHub access tokens." },
+    { "name": "app.token-encryptor-salt", "type": "java.lang.String", "description": "Hex-encoded salt used to encrypt stored GitHub access tokens." },
+    { "name": "app.indexing.max-file-bytes", "type": "java.lang.Integer", "description": "Maximum size in bytes of a file to index." },
+    { "name": "app.indexing.chunk-size", "type": "java.lang.Integer", "description": "Size of each indexed text chunk." },
+    { "name": "app.indexing.chunk-overlap", "type": "java.lang.Integer", "description": "Overlap between consecutive text chunks." },
+    { "name": "app.github.api-delay-ms", "type": "java.lang.Integer", "description": "Delay in milliseconds between GitHub API calls." }
+  ]
+}
