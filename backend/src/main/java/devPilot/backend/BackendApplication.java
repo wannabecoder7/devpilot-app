@@ -1,5 +1,7 @@
 package devPilot.backend;
 
+import java.util.TimeZone;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,8 +9,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class BackendApplication {
 
 	public static void main(String[] args) {
-		// Postgres 16 (Debian 13 image) rejects the legacy "Asia/Calcutta" zone id the JVM may report
-		java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Asia/Kolkata"));
+		// Postgres rejects the legacy "Asia/Calcutta" zone id sent by the JDBC driver
+		TimeZone.setDefault(TimeZone.getTimeZone("Asia/Kolkata"));
 		SpringApplication.run(BackendApplication.class, args);
 	}
 
