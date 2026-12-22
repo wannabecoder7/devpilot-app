@@ -3,7 +3,7 @@ package devPilot.backend.services.ai;
 import org.springframework.stereotype.Component;
 
 /**
- * Builds the prompts sent to OpenAI.
+ * Builds the prompts sent to Claude.
  *
  * <p>We use two messages:
  * <ul>

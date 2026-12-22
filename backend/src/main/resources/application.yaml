@@ -19,12 +19,25 @@ spring:
     open-in-view: false
 
   ai:
-    openai:
-      api-key: ${OPENAI_API_KEY}
+    model:
+      chat: anthropic
+      embedding: ollama
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
       chat:
-        model: gpt-4o-mini
+        model: claude-haiku-5-5
+        max-tokens: 2048
+    # Anthropic has no embeddings API, so embeddings run locally via Ollama.
+    # Run: ollama pull nomic-embed-text
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       embedding:
-        model: text-embedding-3-small
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 768
 
   security:
     oauth2:
